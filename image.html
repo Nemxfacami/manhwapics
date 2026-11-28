@@ -111,6 +111,7 @@ h2{text-align:center;margin:28px 0 14px;font-size:18px}
 <div class="lb" id="lb"><button class="lbx" id="lbx" aria-label="Close">✕</button><div class="lbimg" id="lbimg"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="js/data.js"></script>
 <script>
 const names=["Sung Jin","Mira Ash","Kael","Noctis","Yuna Park","Rook","Hana","Vex","Dae-Ho","Lumi","Seren","Ghost"];
 const titles=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy"];
@@ -148,6 +149,34 @@ grid.addEventListener("click",e=>{
  if(e.target.closest(".dl")){say("Download (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
  const im=e.target.closest(".img");if(im)location.href="image.html?i="+im.dataset.i;
 });
+
+/* ---- real image mode: image.html?m=<slug>&n=<number> ---- */
+const RM=MANHWA.find(x=>x.slug===new URLSearchParams(location.search).get("m")),RN=parseInt(new URLSearchParams(location.search).get("n"));
+const RI=RM&&RM.images[RN-1];
+if(RI){
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const pad=n=>String(n).padStart(3,"0"),u=assetUrl(RM,RI.file);
+ const view=`url('${u}') center/contain no-repeat #000`;
+ $("pic").style.background=view;$("lbimg").style.background=view;
+ const nm=RI.name||RM.title+" #"+RN;
+ document.title=nm+" | ManhwaPics";$("title").textContent=nm;
+ $("cap").textContent=RI.caption||"";$("cap").style.display=RI.caption?"":"none";
+ $("pf").style.background=`url('${assetUrl(RM,RM.cover)}') center/cover`;
+ $("pname").textContent=RM.title;$("pser").textContent="Image #"+RN+" of "+RM.images.length;
+ $("prof").href="manhwa.html?m="+RM.slug;
+ document.querySelector(".tags").innerHTML=[...RM.genres,...(RI.tags||[])].map(x=>`<span>#${esc(x)}</span>`).join("");
+ $("dl").onclick=()=>downloadImage(u,RM.slug+"-"+pad(RN)+".webp",say);
+ grid.innerHTML="";
+ const others=RM.images.map((im,i)=>({...im,n:i+1})).filter(im=>im.n!==RN);
+ if(!others.length){document.querySelector("h2").textContent="More images coming soon"}
+ others.forEach(im=>{
+  const ou=assetUrl(RM,im.file),d=document.createElement("div");d.className="card";
+  d.innerHTML=`<div class="img"><img src="${ou}" loading="lazy" alt="" style="width:100%;display:block"><div class="hover"><button class="dl">Download</button></div></div><div class="meta"><div class="who"><b>${esc(im.name||RM.title+" #"+im.n)}</b><small>#${im.n}</small></div><button class="dots">\u2022\u2022\u2022</button><div class="menu"><button class="dl">Download</button></div></div>`;
+  d.querySelector(".img").onclick=e=>{e.stopPropagation();if(!e.target.closest(".dl"))location.href="image.html?m="+RM.slug+"&n="+im.n};
+  d.querySelectorAll(".dl").forEach(b=>b.onclick=e=>{e.stopPropagation();downloadImage(ou,RM.slug+"-"+pad(im.n)+".webp",say)});
+  grid.appendChild(d);
+ });
+}
 </script>
 </body>
 </html>

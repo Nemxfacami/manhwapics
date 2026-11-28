@@ -149,7 +149,7 @@ const hues=[265,285,310,230,340,200,15,150];
 const ser=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy","Space Marine","Eleceed Clone","Lookism Clone","Reader's Viewpoint","Battle God","Tower Climber","Villainess Reborn","Demon Chef","Ghost Doctor","Sword Saint","Cursed Prince","Hunter Academy"];
 const gen=["Action","Romance","Fantasy","Comedy","Drama","Mystery"];
 const bgrid=document.getElementById("bgrid"),bq=document.getElementById("bq");let g="All";
-const ALL=[...MANHWA.map(m=>({title:m.title,slug:m.slug,cover:R2+"/"+m.cover,genre:m.genres[0],status:m.status,rating:m.rating})),...ser.map((s,i)=>({title:s,genre:gen[i%6]}))];
+const ALL=[...MANHWA.map(m=>({title:m.title,slug:m.slug,cover:assetUrl(m,m.cover),genre:m.genres[0],status:m.status,rating:m.rating})),...ser.map((s,i)=>({title:s,genre:gen[i%6]}))];
 function renderB(){
  const q=bq.value.trim().toLowerCase();bgrid.innerHTML="";let n=0;
  ALL.forEach((it,i)=>{const s=it.title;

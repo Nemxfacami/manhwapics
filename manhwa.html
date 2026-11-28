@@ -39,7 +39,7 @@ h1{font-size:28px}
 .desc{color:#c9c9d8;line-height:1.55;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .desc.open{display:block}
 .more{background:none;border:0;color:var(--accent2);font-weight:600;margin-top:8px;cursor:pointer;font-size:14px}
-.btns{display:grid;grid-template-columns:1fr;gap:10px}
+.btns{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .btn{border:0;border-radius:12px;padding:14px;font-weight:700;font-size:15px;cursor:pointer}
 .b1{background:var(--accent);color:#fff}.b2{background:#e9e9f2;color:#000}.b3{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#000}
 .libhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -67,7 +67,7 @@ nav.bottom a.active{color:var(--accent2)}
 nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:#000;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.show{opacity:1}
-@media(min-width:700px){.grid{columns:3}.btns{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:700px){.grid{columns:3}.btns{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1000px){
  header{padding:12px 28px}nav.top{display:flex}nav.bottom{display:none}
  .search{max-width:420px;margin-left:auto;flex:1}
@@ -75,7 +75,7 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
  .side{position:sticky;top:80px;display:grid;gap:14px}
  .cover{width:100%;max-width:none}
  .main{display:grid;gap:16px}
- .btns{grid-template-columns:repeat(3,1fr)}
+ .btns{grid-template-columns:repeat(2,1fr)}
  .lib{max-height:72vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
  .grid{columns:3;column-gap:14px}
  .dots{display:none}
@@ -109,6 +109,8 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 .none{color:var(--mute);text-align:center;padding:40px;grid-column:1/-1}
 @media(min-width:700px){.bgrid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.browse{padding:28px}.bgrid{grid-template-columns:repeat(5,1fr);gap:18px}}
+.num{position:absolute;top:8px;left:8px;z-index:3;background:#000a;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:700}
+.who small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -129,13 +131,12 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
   <div class="cover" id="cover">COVER</div>
   <div class="stats">
    <div class="nums">
-    <div><b style="color:#fbbf24">8.4</b><small>Rating</small></div>
-    <div><b style="color:#86efac">2.4K</b><small>Images</small></div>
-    <div><b style="color:#60a5fa">5.6K</b><small>Followers</small></div>
+    <div><b id="rating" style="color:#fbbf24">—</b><small>Rating</small></div>
+    <div><b id="count" style="color:#86efac">0</b><small>Images</small></div>
    </div>
    <div class="two">
-    <div><span class="lbl">Status</span><b style="color:var(--accent2)">● Ongoing</b></div>
-    <div><span class="lbl">Type</span><b style="color:var(--accent2)">● MANHWA</b></div>
+    <div><span class="lbl">Status</span><b id="status" style="color:var(--accent2)">● Ongoing</b></div>
+    <div><span class="lbl">Type</span><b id="type" style="color:var(--accent2)">● MANHWA</b></div>
    </div>
   </div>
   <div class="tags" id="gtags"><span>Action</span><span>Comedy</span><span>Drama</span><span>Martial Arts</span><span>Mystery</span><span>Supernatural</span></div>
@@ -144,18 +145,17 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
  <section class="main">
   <div class="panel">
    <h1 id="title">Manhwa Title</h1>
-   <div class="alt">Alternative names go here · Other title · 別名</div>
+   <div class="alt" id="alt">Alternative names go here · Other title · 別名</div>
    <p class="desc" id="desc">This is a placeholder description for the manhwa. Write a short summary of the story here so visitors know what the art is from. A few lines about the main character, the world, and what makes it special. This text is long on purpose so you can test the Show more button.</p>
    <button class="more" id="more">Show more ⌄</button>
   </div>
   <div class="btns">
-   <button class="btn b1" data-t="Followed">Follow</button>
-   <button class="btn b2" data-t="Share (coming soon)">Share</button>
+   <button class="btn b2" id="sharebtn">Share</button>
    <a class="btn b3" id="read" href="#" target="_blank" rel="noopener" style="text-align:center">Read Manhwa ↗</a>
   </div>
   <div class="panel">
-   <div class="libhead"><h2>Image Library</h2><button class="sort">Newest</button></div>
-   <label class="lsearch"><input placeholder="Search images..."></label>
+   <div class="libhead"><h2>Image Library</h2><button class="sort" id="sort">Newest</button></div>
+   <label class="lsearch"><input id="ls" placeholder="Search images or captions..."></label>
    <div class="lib"><div class="grid" id="grid"></div></div>
   </div>
  </section>
@@ -171,45 +171,60 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 
 <script src="js/data.js"></script>
 <script>
-const names=["Sung Jin","Mira Ash","Kael","Noctis","Yuna Park","Rook","Hana","Vex"];
-const hues=[265,285,310,230,340,200,15,150];
-const grid=document.getElementById("grid"),toast=document.getElementById("toast");
-function say(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600)}
-for(let i=0;i<18;i++){
- const h=hues[i%8],ht=[200,300,240,340,260,320][i%6],n=names[i%8];
- const d=document.createElement("div");d.className="card";
- d.innerHTML=`<div class="img" data-i="${i}" style="height:${ht}px;background:linear-gradient(${150+i*17}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 14%))"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div>
- <div class="meta"><div class="pf" style="background:linear-gradient(135deg,hsl(${h} 80% 60%),hsl(${h+60} 70% 40%))"></div><div class="who"><b>${n}</b><small>Uploader</small></div><button class="dots">•••</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
- grid.appendChild(d);
+const $=id=>document.getElementById(id);
+const P=new URLSearchParams(location.search),t=P.get("title"),M=MANHWA.find(x=>x.slug===P.get("m"));
+if(!M&&!t)location.replace("manhwa-list.html");
+const grid=$("grid"),toast=$("toast"),hues=[265,285,310,230,340,200,15,150];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(3,"0");
+function say(m){toast.textContent=m;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600)}
+async function shareLink(u,title){try{if(navigator.share)await navigator.share({title,url:u});else{await navigator.clipboard.writeText(u);say("Link copied")}}catch(e){}}
+let order="new",query="";
+function renderLib(){
+ const q=query.toLowerCase();grid.innerHTML="";
+ let list=M.images.map((im,i)=>({...im,n:i+1}));
+ if(order==="new")list.reverse();
+ list=list.filter(im=>!q||(im.name||"").toLowerCase().includes(q)||(im.caption||"").toLowerCase().includes(q));
+ if(!list.length){grid.innerHTML='<p style="color:var(--mute);padding:24px;text-align:center;column-span:all">'+(M.images.length?"No images match your search.":"No images yet.")+'</p>';return}
+ list.forEach(im=>{
+  const u=assetUrl(M,im.file),d=document.createElement("div");d.className="card";d.dataset.n=im.n;d.dataset.u=u;
+  d.innerHTML=`<div class="img"><img src="${u}" loading="lazy" alt="${esc(im.name||"")}" style="width:100%;display:block"><span class="num">#${im.n}</span><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div><div class="meta"><div class="who"><b>${esc(im.name||M.title+" #"+im.n)}</b><small>${esc(im.caption||"")}</small></div><button class="dots">\u2022\u2022\u2022</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
+  grid.appendChild(d);
+ });
 }
+if(M){
+ document.title=M.title+" | ManhwaPics";
+ $("title").textContent=M.title;
+ const alts=M.altNames||[];$("alt").textContent=alts.join(" \u00b7 ");$("alt").style.display=alts.length?"":"none";
+ $("desc").textContent=M.description||"No description yet.";
+ const cv=$("cover");cv.textContent="";cv.style.background=`url('${assetUrl(M,M.cover)}') center/cover`;
+ $("gtags").innerHTML=M.genres.map(x=>`<span>${esc(x)}</span>`).join("");
+ $("status").textContent="\u25cf "+M.status;$("type").textContent="\u25cf "+(M.type||"Manhwa").toUpperCase();
+ $("rating").textContent=M.rating||"\u2014";$("count").textContent=M.images.length;
+ if(M.readUrl)$("read").href=M.readUrl;else $("read").style.display="none";
+ renderLib();
+}else{
+ $("title").textContent=t;$("read").style.display="none";
+ for(let i=0;i<18;i++){
+  const h=hues[i%8],ht=[200,300,240,340,260,320][i%6],d=document.createElement("div");d.className="card";
+  d.innerHTML=`<div class="img" data-i="${i}" style="height:${ht}px;background:linear-gradient(${150+i*17}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 14%))"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div><div class="meta"><div class="who"><b>Placeholder</b><small>Uploader</small></div><button class="dots">\u2022\u2022\u2022</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
+  grid.appendChild(d);
+ }
+}
+$("sort").onclick=()=>{order=order==="new"?"old":"new";$("sort").textContent=order==="new"?"Newest":"Oldest";if(M)renderLib()};
+$("ls").oninput=e=>{query=e.target.value.trim();if(M)renderLib()};
+$("sharebtn").onclick=()=>shareLink(location.href,document.title);
 document.addEventListener("click",e=>{
  const dots=e.target.closest(".dots");
  document.querySelectorAll(".menu.open").forEach(m=>{if(!dots||m!==dots.nextElementSibling)m.classList.remove("open")});
  if(dots){dots.nextElementSibling.classList.toggle("open");return}
- if(e.target.closest(".sh")){say("Share (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
- if(e.target.closest(".dl")){say("Download (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
- const im=e.target.closest(".img");if(im)location.href="image.html?i="+im.dataset.i;
+ const card=e.target.closest(".card"),n=card&&card.dataset.n,menu=e.target.closest(".menu");
+ if(e.target.closest(".sh")){if(n)shareLink(new URL("image.html?m="+M.slug+"&n="+n,location.href).href,M.title);else say("Share (coming soon)");menu&&menu.classList.remove("open");return}
+ if(e.target.closest(".dl")){if(n)downloadImage(card.dataset.u,M.slug+"-"+pad(n)+".webp",say);else say("Download (coming soon)");menu&&menu.classList.remove("open");return}
+ const im=e.target.closest(".img");
+ if(im&&n)location.href="image.html?m="+M.slug+"&n="+n;else if(im)location.href="image.html?i="+(im.dataset.i||0);
 });
-document.querySelectorAll("button.btn").forEach(b=>b.onclick=()=>say(b.dataset.t));
-// Put the real site link here, e.g. https://asurascans.com/comics/...
-document.getElementById("read").href=(M&&M.readUrl)||"#";
-const desc=document.getElementById("desc"),more=document.getElementById("more");
-more.onclick=()=>{desc.classList.toggle("open");more.textContent=desc.classList.contains("open")?"Show less ⌃":"Show more ⌄"};
-const P=new URLSearchParams(location.search);const t=P.get("title");const M=MANHWA.find(x=>x.slug===P.get("m"));
-if(t)document.getElementById("title").textContent=t;
-if(M){
- document.title=M.title+" | ManhwaPics";
- document.getElementById("title").textContent=M.title;
- document.getElementById("desc").textContent=M.description;
- const cv=document.getElementById("cover");cv.textContent="";cv.style.background=`url('${R2}/${M.cover}') center/cover`;
- document.getElementById("gtags").innerHTML=M.genres.map(x=>`<span>${x}</span>`).join("");
- if(M.images.length){grid.innerHTML="";M.images.forEach(f=>{const u=R2+"/"+f,d=document.createElement("div");d.className="card";
-  d.innerHTML=`<div class="img"><img src="${u}" loading="lazy" alt="" style="width:100%;display:block"><div class="hover"><button class="dl">Download</button></div></div><div class="meta"><div class="who"><b>${M.title}</b></div><button class="dots">\u2022\u2022\u2022</button><div class="menu"><button class="dl">Download</button></div></div>`;
-  d.querySelector(".img").onclick=e=>{e.stopPropagation();if(!e.target.closest(".dl"))window.open(u,"_blank")};
-  d.querySelectorAll(".dl").forEach(b=>b.onclick=e=>{e.stopPropagation();downloadImage(u,f.split("/").pop(),say)});
-  grid.appendChild(d)})}
-}
-if(!M&&!t)location.replace("manhwa-list.html");
+$("more").onclick=()=>{const d=$("desc");d.classList.toggle("open");$("more").textContent=d.classList.contains("open")?"Show less \u2303":"Show more \u2304"};
 </script>
 </body>
 </html>
