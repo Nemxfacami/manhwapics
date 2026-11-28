@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Image | ManhwaPics</title>
+<style>
+:root{--bg:#0d0d12;--panel:#16161f;--line:#262633;--text:#e9e9f2;--mute:#8b8ba0;--accent:#8b5cf6;--accent2:#c084fc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-top:env(safe-area-inset-top,0px)}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:rgba(13,13,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 14px}
+.back{width:38px;height:38px;border-radius:50%;background:var(--panel);border:1px solid var(--line);color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none}
+.back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:12px;color:#fff}
+.logo span b{color:var(--accent2)}
+nav.top{display:none;gap:4px;margin-left:8px}
+nav.top a{padding:8px 14px;border-radius:999px;color:var(--mute);font-weight:600;font-size:14px}
+nav.top a:hover{color:var(--text);background:var(--panel)}
+.search{flex:1;display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-width:0}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 0}
+.detail{background:var(--panel);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid}
+.pic{min-height:360px;height:62vh;cursor:zoom-in;position:relative}
+.pic::after{content:"Tap to view full";position:absolute;left:12px;bottom:12px;background:#000a;padding:6px 12px;border-radius:999px;font-size:12px}
+.info{padding:18px;display:grid;gap:16px;align-content:start}
+.actions{display:flex;gap:10px}
+.btn{border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14px;cursor:pointer}
+.bs{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.bd{background:var(--accent);color:#fff;margin-left:auto}
+h1{font-size:22px;line-height:1.25}
+.cap{color:#c9c9d8;line-height:1.55;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--bg);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:12px;color:var(--mute)}
+.prof{display:flex;align-items:center;gap:12px}
+.pf{width:44px;height:44px;border-radius:50%;flex:none}
+.prof b{display:block}.prof small{color:var(--mute)}
+.fol{margin-left:auto;background:var(--text);color:#000}
+h2{text-align:center;margin:28px 0 14px;font-size:18px}
+.grid{columns:2;column-gap:10px;padding:0 10px calc(40px + env(safe-area-inset-bottom,0px));max-width:1500px;margin:0 auto}
+.card{break-inside:avoid;margin-bottom:14px;position:relative}
+.img{position:relative;border-radius:16px;overflow:hidden;cursor:pointer}
+.hover{display:none}
+.meta{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
+.mpf{width:26px;height:26px;border-radius:50%;flex:none}
+.who{flex:1;min-width:0;line-height:1.2}
+.who b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{color:var(--mute);font-size:11px}
+.dots{background:none;border:0;color:var(--text);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer;letter-spacing:1px}
+.menu{position:absolute;right:0;bottom:34px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;z-index:5;min-width:130px;box-shadow:0 10px 30px #000a}
+.menu.open{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:10px;border-radius:8px;font-size:14px;cursor:pointer}
+.menu button:hover{background:var(--line)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:60;display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.lb.on{display:flex}
+.lbimg{width:min(92vw,720px);height:88vh;border-radius:12px}
+.lbx{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--text);color:#000;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.toast.show{opacity:1}
+@media(min-width:700px){.grid{columns:3}}
+@media(min-width:1000px){
+ header{padding:12px 28px}nav.top{display:flex}
+ .search{max-width:420px;margin-left:auto;flex:1}
+ .wrap{padding-top:24px}
+ .detail{grid-template-columns:1.1fr 1fr}
+ .pic{height:78vh}
+ .info{padding:28px}
+ .grid{columns:5;column-gap:16px;padding:0 28px 40px}
+ .dots{display:none}
+}
+@media(hover:hover) and (min-width:1000px){
+ .hover{display:flex;position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.35);opacity:0;transition:.2s;align-items:flex-end;justify-content:flex-end;gap:8px;padding:12px}
+ .img:hover .hover{opacity:1}
+ .hover button{border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#fff;color:#000}
+ .hover button.dl{background:var(--accent);color:#fff}
+}
+</style>
+</head>
+<body>
+<header>
+ <button class="back" id="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <a class="logo" href="index.html"><div class="logo-mark">LOGO</div><span>Manhwa<b>Pics</b></span></a>
+ <nav class="top"><a href="index.html">Home</a><a href="manhwa.html">Manhwa</a><a href="links.html">Website Links</a><a href="search.html">Search</a></nav>
+ <label class="search"><input placeholder="Search manhwa art..."></label>
+</header>
+
+<div class="wrap">
+ <div class="detail">
+  <div class="pic" id="pic"></div>
+  <div class="info">
+   <div class="actions">
+    <button class="btn bs" id="share">Share</button>
+    <button class="btn bd" id="dl">Download</button>
+   </div>
+   <h1 id="title">Image title</h1>
+   <p class="cap" id="cap">Caption goes here. A short description of the image, the scene or the character shown, and where it comes from in the manhwa.</p>
+   <div class="tags"><span>#manhwa</span><span>#fanart</span><span>#wallpaper</span></div>
+   <a class="prof" id="prof" href="manhwa.html">
+    <div class="pf" id="pf"></div>
+    <div><b id="pname">Name</b><small id="pser">Series</small></div>
+    <span class="btn fol">View</span>
+   </a>
+  </div>
+ </div>
+</div>
+
+<h2>More like this</h2>
+<main class="grid" id="grid"></main>
+
+<div class="lb" id="lb"><button class="lbx" id="lbx" aria-label="Close">✕</button><div class="lbimg" id="lbimg"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const names=["Sung Jin","Mira Ash","Kael","Noctis","Yuna Park","Rook","Hana","Vex","Dae-Ho","Lumi","Seren","Ghost"];
+const titles=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy"];
+const hues=[265,285,310,230,340,200,15,150];
+const $=id=>document.getElementById(id);
+const bg=i=>{const h=hues[i%8];return `linear-gradient(${150+i*17}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 14%))`};
+const pfbg=i=>{const h=hues[i%8];return `linear-gradient(135deg,hsl(${h} 80% 60%),hsl(${h+60} 70% 40%))`};
+function say(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1600)}
+const cur=parseInt(new URLSearchParams(location.search).get("i"))||0;
+$("pic").style.background=bg(cur);$("lbimg").style.background=bg(cur);
+$("title").textContent=titles[cur%6]+" - Scene "+(cur+1);
+$("pname").textContent=names[cur%12];$("pser").textContent=titles[cur%6];
+$("pf").style.background=pfbg(cur);
+$("prof").href="manhwa.html?title="+encodeURIComponent(titles[cur%6]);
+$("back").onclick=()=>history.length>1?history.back():location.href="index.html";
+$("pic").onclick=()=>$("lb").classList.add("on");
+$("lbx").onclick=()=>$("lb").classList.remove("on");
+$("lb").onclick=e=>{if(e.target.id==="lb")$("lb").classList.remove("on")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").classList.remove("on")});
+$("dl").onclick=()=>say("Download (coming soon)");
+$("share").onclick=async()=>{try{if(navigator.share){await navigator.share({title:$("title").textContent,url:location.href})}else{await navigator.clipboard.writeText(location.href);say("Link copied")}}catch(e){say("Share (coming soon)")}};
+const grid=$("grid");
+for(let k=1;k<=20;k++){
+ const i=cur+k,ht=[220,300,260,360,240,320][i%6];
+ const d=document.createElement("div");d.className="card";
+ d.innerHTML=`<div class="img" data-i="${i}" style="height:${ht}px;background:${bg(i)}"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div>
+ <div class="meta"><div class="mpf" style="background:${pfbg(i)}"></div><div class="who"><b>${names[i%12]}</b><small>${titles[i%6]}</small></div><button class="dots">•••</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
+ grid.appendChild(d);
+}
+grid.addEventListener("click",e=>{
+ const dots=e.target.closest(".dots");
+ document.querySelectorAll(".menu.open").forEach(m=>{if(!dots||m!==dots.nextElementSibling)m.classList.remove("open")});
+ if(dots){dots.nextElementSibling.classList.toggle("open");return}
+ if(e.target.closest(".sh")){say("Share (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
+ if(e.target.closest(".dl")){say("Download (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
+ const im=e.target.closest(".img");if(im)location.href="image.html?i="+im.dataset.i;
+});
+</script>
+</body>
+</html>
