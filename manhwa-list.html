@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Manhwa | ManhwaPics</title>
+<title>Manhwa List | ManhwaPics</title>
 <style>
 :root{--bg:#0d0d12;--panel:#16161f;--line:#262633;--text:#e9e9f2;--mute:#8b8ba0;--accent:#8b5cf6;--accent2:#c084fc}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -116,7 +116,7 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
  <a class="logo" href="index.html"><div class="logo-mark">LOGO</div><span>Manhwa<b>Pics</b></span></a>
  <nav class="top">
   <a href="index.html">Home</a>
-  <a class="active" href="manhwa.html">Manhwa</a>
+  <a class="active" href="manhwa-list.html">Manhwa</a>
   <a href="links.html">Website Links</a>
   <a href="search.html">Search</a>
  </nav>
@@ -134,88 +134,29 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
  <div class="bgrid" id="bgrid"></div>
 </div>
 
-<div class="page" id="detail">
- <aside class="side">
-  <div class="cover">COVER</div>
-  <div class="stats">
-   <div class="nums">
-    <div><b style="color:#fbbf24">8.4</b><small>Rating</small></div>
-    <div><b style="color:#86efac">2.4K</b><small>Images</small></div>
-    <div><b style="color:#60a5fa">5.6K</b><small>Followers</small></div>
-   </div>
-   <div class="two">
-    <div><span class="lbl">Status</span><b style="color:var(--accent2)">● Ongoing</b></div>
-    <div><span class="lbl">Type</span><b style="color:var(--accent2)">● MANHWA</b></div>
-   </div>
-  </div>
-  <div class="tags"><span>Action</span><span>Comedy</span><span>Drama</span><span>Martial Arts</span><span>Mystery</span><span>Supernatural</span></div>
- </aside>
-
- <section class="main">
-  <div class="panel">
-   <h1 id="title">Manhwa Title</h1>
-   <div class="alt">Alternative names go here · Other title · 別名</div>
-   <p class="desc" id="desc">This is a placeholder description for the manhwa. Write a short summary of the story here so visitors know what the art is from. A few lines about the main character, the world, and what makes it special. This text is long on purpose so you can test the Show more button.</p>
-   <button class="more" id="more">Show more ⌄</button>
-  </div>
-  <div class="btns">
-   <button class="btn b1" data-t="Followed">Follow</button>
-   <button class="btn b2" data-t="Share (coming soon)">Share</button>
-   <a class="btn b3" id="read" href="#" target="_blank" rel="noopener" style="text-align:center">Read Manhwa ↗</a>
-  </div>
-  <div class="panel">
-   <div class="libhead"><h2>Image Library</h2><button class="sort">Newest</button></div>
-   <label class="lsearch"><input placeholder="Search images..."></label>
-   <div class="lib"><div class="grid" id="grid"></div></div>
-  </div>
- </section>
-</div>
-
 <nav class="bottom">
  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</a>
- <a class="active" href="manhwa.html"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/></svg>Manhwa</a>
+ <a class="active" href="manhwa-list.html"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/></svg>Manhwa</a>
  <a href="links.html"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>Links</a>
  <a href="search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</a>
 </nav>
 <div class="toast" id="toast"></div>
 
+<script src="js/data.js"></script>
 <script>
-const names=["Sung Jin","Mira Ash","Kael","Noctis","Yuna Park","Rook","Hana","Vex"];
 const hues=[265,285,310,230,340,200,15,150];
-const grid=document.getElementById("grid"),toast=document.getElementById("toast");
-function say(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600)}
-for(let i=0;i<18;i++){
- const h=hues[i%8],ht=[200,300,240,340,260,320][i%6],n=names[i%8];
- const d=document.createElement("div");d.className="card";
- d.innerHTML=`<div class="img" data-i="${i}" style="height:${ht}px;background:linear-gradient(${150+i*17}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 14%))"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div>
- <div class="meta"><div class="pf" style="background:linear-gradient(135deg,hsl(${h} 80% 60%),hsl(${h+60} 70% 40%))"></div><div class="who"><b>${n}</b><small>Uploader</small></div><button class="dots">•••</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
- grid.appendChild(d);
-}
-document.addEventListener("click",e=>{
- const dots=e.target.closest(".dots");
- document.querySelectorAll(".menu.open").forEach(m=>{if(!dots||m!==dots.nextElementSibling)m.classList.remove("open")});
- if(dots){dots.nextElementSibling.classList.toggle("open");return}
- if(e.target.closest(".sh")){say("Share (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
- if(e.target.closest(".dl")){say("Download (coming soon)");e.target.closest(".menu")?.classList.remove("open");return}
- const im=e.target.closest(".img");if(im)location.href="image.html?i="+im.dataset.i;
-});
-document.querySelectorAll("button.btn").forEach(b=>b.onclick=()=>say(b.dataset.t));
-// Put the real site link here, e.g. https://asurascans.com/comics/...
-document.getElementById("read").href="#";
-const desc=document.getElementById("desc"),more=document.getElementById("more");
-more.onclick=()=>{desc.classList.toggle("open");more.textContent=desc.classList.contains("open")?"Show less ⌃":"Show more ⌄"};
-const t=new URLSearchParams(location.search).get("title");if(t)document.getElementById("title").textContent=t;
 // Browse view when opened without ?title
 const ser=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy","Space Marine","Eleceed Clone","Lookism Clone","Reader's Viewpoint","Battle God","Tower Climber","Villainess Reborn","Demon Chef","Ghost Doctor","Sword Saint","Cursed Prince","Hunter Academy"];
 const gen=["Action","Romance","Fantasy","Comedy","Drama","Mystery"];
 const bgrid=document.getElementById("bgrid"),bq=document.getElementById("bq");let g="All";
+const ALL=[...MANHWA.map(m=>({title:m.title,slug:m.slug,cover:R2+"/"+m.cover,genre:m.genres[0],status:m.status,rating:m.rating})),...ser.map((s,i)=>({title:s,genre:gen[i%6]}))];
 function renderB(){
  const q=bq.value.trim().toLowerCase();bgrid.innerHTML="";let n=0;
- ser.forEach((s,i)=>{
-  if((g!=="All"&&gen[i%6]!==g)||(q&&!s.toLowerCase().includes(q)))return;n++;
-  const h=hues[i%8],url="manhwa.html?title="+encodeURIComponent(s);
+ ALL.forEach((it,i)=>{const s=it.title;
+  if((g!=="All"&&it.genre!==g)||(q&&!s.toLowerCase().includes(q)))return;n++;
+  const h=hues[i%8],url=it.slug?"manhwa.html?m="+it.slug:"manhwa.html?title="+encodeURIComponent(s);
   const c=document.createElement("div");c.className="sc";
-  c.innerHTML=`<a class="cv" href="${url}" style="display:block;background:linear-gradient(${150+i*23}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 12%))"><span class="rate">${(8+((i*7)%20)/10).toFixed(1)}</span></a><div class="sb"><h3 onclick="location.href='${url}'">${s}</h3><span class="st">${i%5==4?"Completed":"Ongoing"}</span><a class="vl" href="${url}">View Library</a></div>`;
+  c.innerHTML=`<a class="cv" href="${url}" style="display:block;background:${it.cover?`url('${it.cover}') center/cover`:`linear-gradient(${150+i*23}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 12%))`}">${it.rating||!it.slug?`<span class="rate">${it.rating||(8+((i*7)%20)/10).toFixed(1)}</span>`:""}</a><div class="sb"><h3 onclick="location.href='${url}'">${s}</h3><span class="st">${it.status||(i%5==4?"Completed":"Ongoing")}</span><a class="vl" href="${url}">View Library</a></div>`;
   bgrid.appendChild(c);
  });
  if(!n)bgrid.innerHTML='<div class="none">No series found</div>';
@@ -225,7 +166,6 @@ const fc=document.getElementById("fchips");
 ["All",...gen].forEach(x=>{const s=document.createElement("span");s.textContent=x;if(x==="All")s.className="on";s.onclick=()=>{g=x;fc.querySelectorAll("span").forEach(y=>y.classList.remove("on"));s.classList.add("on");renderB()};fc.appendChild(s)});
 document.getElementById("fbtn").onclick=()=>fc.classList.toggle("on");
 bq.oninput=renderB;renderB();
-if(t){document.getElementById("browse").style.display="none"}else{document.getElementById("detail").style.display="none"}
 </script>
 </body>
 </html>

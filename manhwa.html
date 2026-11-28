@@ -116,23 +116,13 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
  <a class="logo" href="index.html"><div class="logo-mark">LOGO</div><span>Manhwa<b>Pics</b></span></a>
  <nav class="top">
   <a href="index.html">Home</a>
-  <a class="active" href="manhwa.html">Manhwa</a>
+  <a class="active" href="manhwa-list.html">Manhwa</a>
   <a href="links.html">Website Links</a>
   <a href="search.html">Search</a>
  </nav>
  <label class="search"><input placeholder="Search manhwa art..."></label>
  <div class="avatar-btn"></div>
 </header>
-
-<div class="browse" id="browse">
- <div class="bhead">
-  <h1>Browse Series <span class="count" id="count">0</span></h1>
-  <label class="bsearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b8ba0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="bq" placeholder="Search series..."></label>
-  <button class="fbtn" id="fbtn">Filters ☰</button>
-  <div class="fchips" id="fchips"></div>
- </div>
- <div class="bgrid" id="bgrid"></div>
-</div>
 
 <div class="page" id="detail">
  <aside class="side">
@@ -173,7 +163,7 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 
 <nav class="bottom">
  <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</a>
- <a class="active" href="manhwa.html"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/></svg>Manhwa</a>
+ <a class="active" href="manhwa-list.html"><svg viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 014 4v12H8a4 4 0 01-4-4z"/></svg>Manhwa</a>
  <a href="links.html"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>Links</a>
  <a href="search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</a>
 </nav>
@@ -219,28 +209,7 @@ if(M){
   d.querySelectorAll(".dl").forEach(b=>b.onclick=e=>{e.stopPropagation();downloadImage(u,f.split("/").pop(),say)});
   grid.appendChild(d)})}
 }
-// Browse view when opened without ?title
-const ser=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy","Space Marine","Eleceed Clone","Lookism Clone","Reader's Viewpoint","Battle God","Tower Climber","Villainess Reborn","Demon Chef","Ghost Doctor","Sword Saint","Cursed Prince","Hunter Academy"];
-const gen=["Action","Romance","Fantasy","Comedy","Drama","Mystery"];
-const bgrid=document.getElementById("bgrid"),bq=document.getElementById("bq");let g="All";
-const ALL=[...MANHWA.map(m=>({title:m.title,slug:m.slug,cover:R2+"/"+m.cover,genre:m.genres[0],status:m.status,rating:m.rating})),...ser.map((s,i)=>({title:s,genre:gen[i%6]}))];
-function renderB(){
- const q=bq.value.trim().toLowerCase();bgrid.innerHTML="";let n=0;
- ALL.forEach((it,i)=>{const s=it.title;
-  if((g!=="All"&&it.genre!==g)||(q&&!s.toLowerCase().includes(q)))return;n++;
-  const h=hues[i%8],url=it.slug?"manhwa.html?m="+it.slug:"manhwa.html?title="+encodeURIComponent(s);
-  const c=document.createElement("div");c.className="sc";
-  c.innerHTML=`<a class="cv" href="${url}" style="display:block;background:${it.cover?`url('${it.cover}') center/cover`:`linear-gradient(${150+i*23}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 12%))`}">${it.rating||!it.slug?`<span class="rate">${it.rating||(8+((i*7)%20)/10).toFixed(1)}</span>`:""}</a><div class="sb"><h3 onclick="location.href='${url}'">${s}</h3><span class="st">${it.status||(i%5==4?"Completed":"Ongoing")}</span><a class="vl" href="${url}">View Library</a></div>`;
-  bgrid.appendChild(c);
- });
- if(!n)bgrid.innerHTML='<div class="none">No series found</div>';
- document.getElementById("count").textContent=n;
-}
-const fc=document.getElementById("fchips");
-["All",...gen].forEach(x=>{const s=document.createElement("span");s.textContent=x;if(x==="All")s.className="on";s.onclick=()=>{g=x;fc.querySelectorAll("span").forEach(y=>y.classList.remove("on"));s.classList.add("on");renderB()};fc.appendChild(s)});
-document.getElementById("fbtn").onclick=()=>fc.classList.toggle("on");
-bq.oninput=renderB;renderB();
-if(t||M){document.getElementById("browse").style.display="none"}else{document.getElementById("detail").style.display="none"}
+if(!M&&!t)location.replace("manhwa-list.html");
 </script>
 </body>
 </html>
