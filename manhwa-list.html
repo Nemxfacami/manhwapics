@@ -144,28 +144,32 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 
 <script src="js/data.js"></script>
 <script>
+const $=id=>document.getElementById(id);
 const hues=[265,285,310,230,340,200,15,150];
-// Browse view when opened without ?title
-const ser=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy","Space Marine","Eleceed Clone","Lookism Clone","Reader's Viewpoint","Battle God","Tower Climber","Villainess Reborn","Demon Chef","Ghost Doctor","Sword Saint","Cursed Prince","Hunter Academy"];
-const gen=["Action","Romance","Fantasy","Comedy","Drama","Mystery"];
-const bgrid=document.getElementById("bgrid"),bq=document.getElementById("bq");let g="All";
-const ALL=[...MANHWA.map(m=>({title:m.title,slug:m.slug,cover:assetUrl(m,m.cover),genre:m.genres[0],status:m.status,rating:m.rating})),...ser.map((s,i)=>({title:s,genre:gen[i%6]}))];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const bgrid=$("bgrid"),bq=$("bq");let g="All";
+/* only real manhwa from data.js - new ones appear automatically */
+const ALL=MANHWA.map(m=>({m,title:m.title,url:"manhwa.html?m="+m.slug,cover:assetUrl(m,m.cover),genres:m.genres||[],
+ hay:[m.title,...(m.altNames||[]),...(m.genres||[])].join(" ").toLowerCase()}));
+const GEN=[...new Set(MANHWA.flatMap(m=>m.genres||[]))];
 function renderB(){
- const q=bq.value.trim().toLowerCase();bgrid.innerHTML="";let n=0;
- ALL.forEach((it,i)=>{const s=it.title;
-  if((g!=="All"&&it.genre!==g)||(q&&!s.toLowerCase().includes(q)))return;n++;
-  const h=hues[i%8],url=it.slug?"manhwa.html?m="+it.slug:"manhwa.html?title="+encodeURIComponent(s);
+ const q=bq.value.trim().toLowerCase().split(/\s+/).filter(Boolean);bgrid.innerHTML="";let n=0;
+ ALL.forEach((it,i)=>{
+  if((g!=="All"&&!it.genres.includes(g))||!q.every(w=>it.hay.includes(w)))return;n++;
   const c=document.createElement("div");c.className="sc";
-  c.innerHTML=`<a class="cv" href="${url}" style="display:block;background:${it.cover?`url('${it.cover}') center/cover`:`linear-gradient(${150+i*23}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 12%))`}">${it.rating||!it.slug?`<span class="rate">${it.rating||(8+((i*7)%20)/10).toFixed(1)}</span>`:""}</a><div class="sb"><h3 onclick="location.href='${url}'">${s}</h3><span class="st">${it.status||(i%5==4?"Completed":"Ongoing")}</span><a class="vl" href="${url}">View Library</a></div>`;
+  c.innerHTML=`<a class="cv" href="${it.url}" style="display:block;background:url('${it.cover}') center/cover #1c1c28">${it.m.rating?`<span class="rate">${esc(it.m.rating)}</span>`:""}</a><div class="sb"><h3 onclick="location.href='${it.url}'">${esc(it.title)}</h3><span class="st">${esc(it.m.status||"Ongoing")} \u00b7 ${it.m.images.length} images</span><a class="vl" href="${it.url}">View Library</a></div>`;
   bgrid.appendChild(c);
  });
- if(!n)bgrid.innerHTML='<div class="none">No series found</div>';
- document.getElementById("count").textContent=n;
+ if(!n)bgrid.innerHTML='<div class="none">'+(ALL.length?"No series found":"No series yet. Add one in data.js.")+'</div>';
+ $("count").textContent=n;
 }
-const fc=document.getElementById("fchips");
-["All",...gen].forEach(x=>{const s=document.createElement("span");s.textContent=x;if(x==="All")s.className="on";s.onclick=()=>{g=x;fc.querySelectorAll("span").forEach(y=>y.classList.remove("on"));s.classList.add("on");renderB()};fc.appendChild(s)});
-document.getElementById("fbtn").onclick=()=>fc.classList.toggle("on");
+const fc=$("fchips");
+["All",...GEN].forEach(x=>{const s=document.createElement("span");s.textContent=x;if(x==="All")s.className="on";s.onclick=()=>{g=x;fc.querySelectorAll("span").forEach(y=>y.classList.remove("on"));s.classList.add("on");renderB()};fc.appendChild(s)});
+$("fbtn").onclick=()=>fc.classList.toggle("on");
 bq.oninput=renderB;renderB();
+</script>
+<script>
+document.querySelectorAll("header .search input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"&&i.value.trim())location.href="search.html?q="+encodeURIComponent(i.value.trim())}));
 </script>
 </body>
 </html>

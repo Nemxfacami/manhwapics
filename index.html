@@ -27,8 +27,9 @@ nav.top a.active{color:#fff;background:var(--accent)}
 .grid{columns:2;column-gap:10px;padding:0 10px calc(90px + env(safe-area-inset-bottom,0px))}
 .card{break-inside:avoid;margin-bottom:14px;position:relative}
 .img{position:relative;border-radius:16px;overflow:hidden;cursor:pointer}
-.img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.25))}
 .hover{display:none}
+.img{background:#1c1c28}.img img{width:100%;display:block;min-height:140px}
+a.pf{display:block}
 .meta{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
 .pf{width:26px;height:26px;border-radius:50%;flex:none}
 .who{flex:1;min-width:0;line-height:1.2}
@@ -76,6 +77,8 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 
 <div class="chips" id="chips"></div>
 <main class="grid" id="grid"></main>
+<p id="empty" style="display:none;text-align:center;color:var(--mute);padding:40px 16px"></p>
+<div id="sentinel" style="height:1px"></div>
 
 <nav class="bottom">
  <a class="active" href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"/></svg>Home</a>
@@ -85,37 +88,74 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 </nav>
 <div class="toast" id="toast"></div>
 
+<script src="js/data.js"></script>
 <script>
-const tags=["All","Solo Leveling","Action","Romance","Fantasy","Villainess","Dark","Cultivation","Isekai","Wallpapers"];
-const names=["Sung Jin","Mira Ash","Kael","Noctis","Yuna Park","Rook","Hana","Vex","Dae-Ho","Lumi","Seren","Ghost"];
-const titles=["Shadow Monarch","Moonlit Duel","Crimson Throne","Last Dungeon","Silver Queen","Night Academy"];
-const hues=[265,285,310,230,340,200,15,150];
-const grid=document.getElementById("grid"),toast=document.getElementById("toast");
+const $=id=>document.getElementById(id);
+const grid=$("grid"),chips=$("chips"),toast=$("toast");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(3,"0");
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function say(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600)}
-function card(i){
- const h=hues[i%hues.length],ht=[220,300,260,360,240,320][i%6],n=names[i%names.length];
- const d=document.createElement("div");d.className="card";
- d.innerHTML=`<div class="img" style="height:${ht}px;background:linear-gradient(${150+i*17}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 14%))">
-  <div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div>
-  <div class="meta"><div class="pf" style="background:linear-gradient(135deg,hsl(${h} 80% 60%),hsl(${h+60} 70% 40%))"></div>
-  <div class="who"><b>${n}</b><small>${titles[i%titles.length]}</small></div>
-  <button class="dots" aria-label="More">•••</button>
-  <div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
+
+/* every image of every manhwa in data.js, built automatically */
+const ART=[];
+MANHWA.forEach(m=>m.images.forEach((im,i)=>ART.push({m,im,n:i+1,
+  tags:[...(im.tags||[]),...(m.genres||[])].map(x=>x.toLowerCase())})));
+
+/* random order on every visit */
+const POOL=ART.slice();
+for(let i=POOL.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[POOL[i],POOL[j]]=[POOL[j],POOL[i]]}
+
+/* tag chips come from the data too (most used first) */
+const count={},label={};
+ART.forEach(a=>new Set(a.tags).forEach(t=>count[t]=(count[t]||0)+1));
+MANHWA.forEach(m=>[...(m.genres||[]),...m.images.flatMap(i=>i.tags||[])].forEach(t=>{if(!label[t.toLowerCase()])label[t.toLowerCase()]=cap(t)}));
+const TAGS=Object.keys(count).filter(t=>count[t]>=2).sort((a,b)=>count[b]-count[a]||a.localeCompare(b)).slice(0,40);
+
+let sel=null,list=[],shown=0;const BATCH=30;
+function cardEl(a){
+ const u=assetUrl(a.m,a.im.file),url="image.html?m="+a.m.slug+"&n="+a.n,nm=a.im.name||a.m.title+" #"+a.n;
+ const d=document.createElement("div");d.className="card";d.dataset.u=u;d.dataset.m=a.m.slug;d.dataset.n=a.n;
+ d.innerHTML=`<div class="img" data-go="${url}"><img src="${u}" loading="lazy" alt="${esc(nm)}"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div>
+ <div class="meta"><a class="pf" href="manhwa.html?m=${a.m.slug}" style="background:url('${assetUrl(a.m,a.m.cover)}') center/cover" aria-label="${esc(a.m.title)}"></a>
+ <div class="who"><b>${esc(nm)}</b><small>${esc(a.m.title)}</small></div>
+ <button class="dots" aria-label="More">\u2022\u2022\u2022</button>
+ <div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
  return d;
 }
-for(let i=0;i<24;i++)grid.appendChild(card(i));
+function more(){
+ const next=list.slice(shown,shown+BATCH);next.forEach(a=>grid.appendChild(cardEl(a)));shown+=next.length;
+ $("sentinel").style.display=shown<list.length?"block":"none";
+}
+function render(){
+ list=POOL.filter(a=>!sel||a.tags.includes(sel));shown=0;grid.innerHTML="";
+ if(!list.length){$("empty").style.display="block";$("empty").textContent=ART.length?"No images with that tag yet.":"No images yet. Add a manhwa with images in data.js.";$("sentinel").style.display="none";return}
+ $("empty").style.display="none";more();
+}
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&shown<list.length)more()},{rootMargin:"900px"}).observe($("sentinel"));
+
+/* chips: one at a time, tap again to go back to All */
+function mkChip(text,tag){const c=document.createElement("div");c.className="chip"+(tag===sel?" on":"");c.textContent=text;
+ c.onclick=()=>{sel=(sel===tag?null:tag);chips.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));
+  (sel?c:chips.firstChild).classList.add("on");render();window.scrollTo({top:0,behavior:"smooth"})};chips.appendChild(c)}
+mkChip("All",null);TAGS.forEach(t=>mkChip(label[t]||cap(t),t));
+
+/* clicks: menu, share, download, open image */
+async function shareLink(u,title){try{if(navigator.share)await navigator.share({title,url:u});else{await navigator.clipboard.writeText(u);say("Link copied")}}catch(e){}}
 grid.addEventListener("click",e=>{
  const dots=e.target.closest(".dots");
  document.querySelectorAll(".menu.open").forEach(m=>{if(!dots||m!==dots.nextElementSibling)m.classList.remove("open")});
  if(dots){dots.nextElementSibling.classList.toggle("open");return}
- if(e.target.closest(".sh")){say("Share (coming soon)");e.target.closest(".menu")?.classList.remove("open")}
- if(e.target.closest(".dl")){say("Download (coming soon)");e.target.closest(".menu")?.classList.remove("open")}
+ const card=e.target.closest(".card");if(!card)return;
+ const m=MANHWA.find(x=>x.slug===card.dataset.m),n=card.dataset.n,menu=e.target.closest(".menu");
+ if(e.target.closest(".sh")){shareLink(new URL("image.html?m="+m.slug+"&n="+n,location.href).href,m.title);menu&&menu.classList.remove("open");return}
+ if(e.target.closest(".dl")){downloadImage(card.dataset.u,m.slug+"-"+pad(n)+".webp",say);menu&&menu.classList.remove("open");return}
+ if(e.target.closest(".pf"))return;
+ const im=e.target.closest(".img");if(im)location.href=im.dataset.go;
 });
 document.addEventListener("click",e=>{if(!e.target.closest(".card"))document.querySelectorAll(".menu.open").forEach(m=>m.classList.remove("open"))});
-const chips=document.getElementById("chips");
-tags.forEach((t,i)=>{const c=document.createElement("div");c.className="chip"+(i?"":" on");c.textContent=t;
- c.onclick=()=>{chips.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on")};chips.appendChild(c)});
-document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")location.href="search.html?q="+encodeURIComponent(e.target.value)});
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.value.trim())location.href="search.html?q="+encodeURIComponent(e.target.value.trim())});
+render();
 </script>
 </body>
 </html>

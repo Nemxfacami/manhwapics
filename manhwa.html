@@ -230,5 +230,8 @@ document.addEventListener("click",e=>{
 });
 $("more").onclick=()=>{const d=$("desc");d.classList.toggle("open");$("more").textContent=d.classList.contains("open")?"Show less \u2303":"Show more \u2304"};
 </script>
+<script>
+document.querySelectorAll("header .search input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"&&i.value.trim())location.href="search.html?q="+encodeURIComponent(i.value.trim())}));
+</script>
 </body>
 </html>
