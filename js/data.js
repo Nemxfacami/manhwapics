@@ -208,7 +208,7 @@ const MANHWA = [
     
     ]},
   {
-    slug: "eternally-regressing-knight",
+    slug: "Eternally-regressing-knight",
     title: "Eternally Regressing Knight",
     altNames: [
       "The Knight Only Lives Today", "무한히 회귀하는 기사", "끊임없이 회귀하는 기사",
