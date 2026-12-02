@@ -31,6 +31,7 @@ nav.top a.active{color:#fff;background:var(--accent)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .two div{background:var(--bg);border-radius:12px;padding:10px 12px}
 .two b{display:block;margin-top:4px;font-size:15px}
+.credits b{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .tags span{background:var(--panel);border:1px solid var(--line);padding:7px 14px;border-radius:10px;font-size:13px;font-weight:600}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -141,6 +142,10 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
     <div><span class="lbl">Status</span><b id="status" style="color:var(--accent2)">● Ongoing</b></div>
     <div><span class="lbl">Type</span><b id="type" style="color:var(--accent2)">● MANHWA</b></div>
    </div>
+   <div class="two credits" id="credits">
+    <div id="authorBox"><span class="lbl">Author</span><b id="author">—</b></div>
+    <div id="artistBox"><span class="lbl">Artist</span><b id="artist">—</b></div>
+   </div>
   </div>
   <div class="tags" id="gtags"><span>Action</span><span>Comedy</span><span>Drama</span><span>Martial Arts</span><span>Mystery</span><span>Supernatural</span></div>
  </aside>
@@ -204,10 +209,14 @@ if(M){
  $("gtags").innerHTML=M.genres.map(x=>`<span>${esc(x)}</span>`).join("");
  $("status").textContent="\u25cf "+M.status;$("type").textContent="\u25cf "+(M.type||"Manhwa").toUpperCase();
  $("rating").textContent=M.rating||"\u2014";$("count").textContent=M.images.length;
+ const names=v=>Array.isArray(v)?v.filter(Boolean).join(", "):(v||"");
+ [["author",M.author],["artist",M.artist]].forEach(([k,v])=>{const n=names(v);$(k).textContent=n||"\u2014";$(k+"Box").style.display=n?"":"none"});
+ if(!names(M.author)&&!names(M.artist))$("credits").style.display="none";
+ else if(!names(M.author)||!names(M.artist))$("credits").style.gridTemplateColumns="1fr";
  if(M.readUrl)$("read").href=M.readUrl;else $("read").style.display="none";
  renderLib();
 }else{
- $("title").textContent=t;$("read").style.display="none";
+ $("title").textContent=t;$("read").style.display="none";$("credits").style.display="none";
  for(let i=0;i<18;i++){
   const h=hues[i%8],ht=[200,300,240,340,260,320][i%6],d=document.createElement("div");d.className="card";
   d.innerHTML=`<div class="img" data-i="${i}" style="height:${ht}px;background:linear-gradient(${150+i*17}deg,hsl(${h} 70% 38%),hsl(${h+40} 60% 14%))"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div><div class="meta"><div class="who"><b>Placeholder</b><small>Uploader</small></div><button class="dots">\u2022\u2022\u2022</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
