@@ -544,7 +544,7 @@ const MANHWA = [
 
     ]},
   {
-    slug: "fog-land",
+    slug: "fogland",
     title: "Fog Land",
     altNames: [
       "Fogland", "Pogeuraendeu", "포그랜드", "フォグランド", "迷雾禁区", "迷霧監獄",
