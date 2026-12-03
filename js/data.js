@@ -552,7 +552,7 @@ const MANHWA = [
     ],
     status: "Ongoing",
     type: "Manhwa",
-    author: "",
+    author: "POGO",
     artist: "POGO",
     rating: "",
     genres: ["Action", "Drama", "Fantasy", "Horror", "Mature", "Seinen", "Supernatural"],
