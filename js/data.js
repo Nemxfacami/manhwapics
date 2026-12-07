@@ -1299,7 +1299,7 @@ const MANHWA = [
       { file: "images/image-067.png", name: "Turn You All Into Dust", caption: "A woman with swept curly brown-and-white hair, black teardrop marks below her pale pink eyes and gold teardrop earrings smiles menacingly against a deep teal-navy background, a bubble saying she might accidentally turn them all into dust.", tags: ["woman", "brown hair", "white hair", "curled hair", "black marks", "teardrop earrings", "menacing smile", "pink eyes", "close-up", "teal", "dialogue", "threat", "dust", "villain", "portrait"] },
     ]},
   {
-    slug: "return-of-the-disaster-class-hero",
+    slug: "return-of-the-disaster-class-hero-cover",
     title: "Return of the Disaster-Class Hero",
     altNames: [
       "재앙급 영웅님이 귀환하셨다", "Возвращение героя уровня катастрофы", "Resurrection of the Catastrophic Hero", "A Disaster Class Hero Has Returned", "การกลับมาของฮีโร่ระดับหายนะ", "Felaket Kahramanın Dirilişi", "The Return of the Disaster-Class Hero", "بازگشت قهرمان سطح فاجعه", "灾难级英雄归来", "Return of the Disaster-Level Hero", "災いクラスの俺様英雄の帰還", "Jaeang-geup Yeongung-nim-i Gwihwan Hasyeotda", "災難級英雄歸來", "Disaster-Class Hero Has Returned", "Jaeanggeup Yeongungnimi Gwihanhaseotda", "RDCH", "Sự Trở Lại Của Anh Hùng Cấp Tai Ương", "Le Retour du Héros de Classe Catastrophe", "El Regreso del Héroe Clase Desastre", "O Retorno do Herói Classe Desastre", "Kembalinya Pahlawan Kelas Bencana", "Die Rückkehr des Helden der Katastrophenklasse", "Afet Sınıfı Kahramanın Dönüşü", "災いクラスの英雄が帰還した", "Герой класса катастрофы", "عودة بطل فئة الكارثة", "การกลับมาของฮีโร่ระดับภัยพิบัติ"
