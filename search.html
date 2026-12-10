@@ -3,25 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Search | ManhwaPics</title>
-<meta name="description" content="Search ManhwaPics for manhwa series, characters and art by name or tag.">
+<title>Search | Find Where to Read | ManhwaPics</title>
+<meta name="description" content="Search a manhwa title and jump straight to the reading sites that may have it.">
 <meta name="keywords" content="manhwa, manhwa art, manhwa wallpapers, manhwa fan art, manhwa panels, manhwa HD wallpapers, manhwa images, manhwa pfp, manhwa profile pictures, manhwa characters, korean manhwa, korean webtoon art, webtoon wallpapers, download manhwa wallpaper, free manhwa wallpapers, manhwa gallery, manhwa pics, where to read manhwa, read manhwa online, ManhwaPics">
 <meta name="author" content="ManhwaPics">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0d0d12">
-<link rel="canonical" href="https://YOUR-DOMAIN.com/search.html">
+<link rel="canonical" href="https://manhwapics.site/search.html">
 <meta property="og:site_name" content="ManhwaPics">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Search | ManhwaPics">
-<meta property="og:description" content="Search ManhwaPics for manhwa series, characters and art by name or tag.">
-<meta property="og:url" content="https://YOUR-DOMAIN.com/search.html">
-<meta property="og:image" content="https://YOUR-DOMAIN.com/images/logo.png">
+<meta property="og:title" content="Search | Find Where to Read | ManhwaPics">
+<meta property="og:description" content="Search a manhwa title and jump straight to the reading sites that may have it.">
+<meta property="og:url" content="https://manhwapics.site/search.html">
+<meta property="og:image" content="https://manhwapics.site/images/logo.png">
 <meta property="og:image:alt" content="ManhwaPics logo">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Search | ManhwaPics">
-<meta name="twitter:description" content="Search ManhwaPics for manhwa series, characters and art by name or tag.">
-<meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/logo.png">
+<meta name="twitter:title" content="Search | Find Where to Read | ManhwaPics">
+<meta name="twitter:description" content="Search a manhwa title and jump straight to the reading sites that may have it.">
+<meta name="twitter:image" content="https://manhwapics.site/images/logo.png">
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo.png">
 <style>
@@ -39,61 +39,43 @@ nav.top a{padding:8px 14px;border-radius:999px;color:var(--mute);font-weight:600
 nav.top a:hover{color:var(--text);background:var(--panel)}
 nav.top a.active{color:#fff;background:var(--accent)}
 .avatar-btn{width:34px;height:34px;border-radius:50%;background:var(--panel);border:1px solid var(--line);flex:none;margin-left:auto}
-.wrap{max-width:1500px;margin:0 auto;padding:14px 14px calc(90px + env(safe-area-inset-bottom,0px))}
-.hero{background:linear-gradient(160deg,#2a1457,var(--panel));border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:grid;gap:12px;margin-bottom:18px}
-.hero h1{font-size:24px}
-.bsearch{display:flex;align-items:center;gap:10px;background:#0d0d12cc;border:1px solid var(--line);border-radius:14px;padding:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px calc(90px + env(safe-area-inset-bottom,0px))}
+.hero{background:linear-gradient(160deg,#2a1457,var(--panel));border:1px solid var(--line);border-radius:20px;padding:22px 18px;display:grid;gap:14px;margin-bottom:18px}
+.hero h1{font-size:24px}.hero p{color:var(--mute);font-size:14px;line-height:1.5}
+.sform{display:flex;gap:10px}
+.bsearch{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:#0d0d12cc;border:1px solid var(--line);border-radius:14px;padding:14px}
 .bsearch:focus-within{border-color:var(--accent)}
 .bsearch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:7px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font-size:13px;font-weight:600;cursor:pointer}
-.chip:hover{color:var(--text);border-color:var(--accent)}
-h2{font-size:18px;margin:6px 2px 12px;display:flex;align-items:center;gap:10px}
-.count{background:#3b2a73;color:var(--accent2);font-size:13px;padding:3px 10px;border-radius:8px}
-.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:26px}
-.sc{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
-.sc:hover{border-color:var(--accent);transform:translateY(-3px)}
-.sc .cv{display:block;aspect-ratio:3/4;background-color:#1c1c28}
-.sb{padding:12px;display:grid;gap:8px}
-.sb h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st{justify-self:start;background:#3b2a73;color:var(--accent2);padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600}
-.grid{columns:2;column-gap:10px}
-.card{break-inside:avoid;margin-bottom:14px;position:relative}
-.img{position:relative;border-radius:16px;overflow:hidden;cursor:pointer;background:#1c1c28}
-.img img{width:100%;display:block;min-height:140px}
-.hover{display:none}
-.meta{display:flex;align-items:center;gap:8px;padding:8px 2px 0}
-.pf{width:26px;height:26px;border-radius:50%;flex:none;display:block}
-.who{flex:1;min-width:0;line-height:1.2}
-.who b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.who small{color:var(--mute);font-size:11px}
-.dots{background:none;border:0;color:var(--text);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer;letter-spacing:1px}
-.menu{position:absolute;right:0;bottom:34px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;z-index:5;min-width:130px;box-shadow:0 10px 30px #000a}
-.menu.open{display:block}
-.menu button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--text);padding:10px;border-radius:8px;font-size:14px;cursor:pointer}
-.menu button:hover{background:var(--line)}
+.sbtn{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 22px;font-weight:700;font-size:15px;cursor:pointer}
+.sbtn:hover{background:#7c4be6}
+.status{color:var(--mute);font-size:14px;margin:0 2px 12px;line-height:1.5}
+.status b{color:var(--text)}
+.mine{background:var(--panel);border:1px solid var(--accent);border-radius:16px;padding:14px;margin-bottom:14px;display:flex;gap:12px;align-items:center}
+.mine .cv{width:54px;aspect-ratio:3/4;border-radius:10px;flex:none;background:#1c1c28 center/cover}
+.mine .t{flex:1;min-width:0}.mine b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine small{color:var(--mute);font-size:12px}
+.mine a.go{background:var(--accent);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;flex:none}
+.list{display:grid;gap:12px}
+.site{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;transition:.2s}
+.site:hover{border-color:var(--accent)}
+.top-row{display:flex;gap:12px;align-items:center}
+.ico{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff}
+.nm{flex:1;min-width:0}
+.nm b{display:block;font-size:16px}
+.nm small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:8px;background:#262633;color:var(--mute);flex:none}
+.badge.ok{background:#14391f;color:#86efac}
+.badge.no{background:#3a1b1b;color:#fca5a5}
+.badge.chk{background:#3b2a73;color:var(--accent2)}
+.visit{text-align:center;background:var(--accent);color:#fff;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
 .none{text-align:center;color:var(--mute);padding:40px 16px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;line-height:1.6}
-.morebtn{display:block;margin:10px auto 0;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 28px;font-weight:700;cursor:pointer}
+.note{color:var(--mute);font-size:12px;line-height:1.5;margin-top:16px;text-align:center}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(22,22,31,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);padding:4px 10px}
 nav.bottom a.active{color:var(--accent2)}
 nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--text);color:#000;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50}
-.toast.show{opacity:1}
-@media(min-width:700px){.grid{columns:3}.sgrid{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1000px){
- header{padding:12px 28px}nav.top{display:flex}nav.bottom{display:none}
- .wrap{padding:28px}.hero{padding:28px}.hero h1{font-size:28px}
- .sgrid{grid-template-columns:repeat(6,1fr);gap:16px}
- .grid{columns:5;column-gap:16px}
- .dots{display:none}
-}
-@media(hover:hover) and (min-width:1000px){
- .hover{display:flex;position:absolute;inset:0;z-index:2;background:rgba(0,0,0,.35);opacity:0;transition:.2s;align-items:flex-end;justify-content:flex-end;gap:8px;padding:12px}
- .img:hover .hover{opacity:1}
- .hover button{border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;background:#fff;color:#000}
- .hover button.dl{background:var(--accent);color:#fff}
-}
+@media(min-width:700px){.list{grid-template-columns:1fr 1fr}.visit{justify-self:start;padding:11px 22px}}
+@media(min-width:1000px){header{padding:12px 28px}nav.top{display:flex}nav.bottom{display:none}.wrap{padding:28px}.hero{padding:30px}.hero h1{font-size:30px}}
 </style>
 </head>
 <body>
@@ -105,12 +87,17 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 
 <div class="wrap">
  <div class="hero">
-  <h1>Search</h1>
-  <label class="bsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b8ba0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search manhwa or art (name, tag, character...)" autocomplete="off" autofocus></label>
-  <div class="chips" id="suggest"></div>
+  <h1>Where can I read it?</h1>
+  <p>Type a manhwa title and press Search. We'll search the reading sites for you.</p>
+  <form class="sform" id="f">
+   <label class="bsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b8ba0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="e.g. Solo Leveling" autocomplete="off" autofocus></label>
+   <button class="sbtn" type="submit">Search</button>
+  </form>
  </div>
- <div id="series"></div>
- <div id="art"></div>
+ <div class="status" id="status"></div>
+ <div id="mine"></div>
+ <div class="list" id="list"></div>
+ <p class="note" id="note"></p>
 </div>
 
 <nav class="bottom">
@@ -119,78 +106,69 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
  <a href="links.html"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>Links</a>
  <a class="active" href="search.html"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</a>
 </nav>
-<div class="toast" id="toast"></div>
 
 <script src="js/data.js"></script>
 <script>
+/* ===== OPTIONAL: automatic "found / not found" =====
+   Browsers can't read other sites' search results (CORS + Cloudflare), so this needs a small
+   server-side helper (e.g. a Cloudflare Worker). Put its URL here, e.g. "https://check.yourname.workers.dev".
+   The page will call  CHECK_ENDPOINT?site=<id>&q=<title>  and expects JSON: {"found":true} or {"found":false}.
+   Leave it empty to just show buttons that open each site's own search. */
+const CHECK_ENDPOINT="";
+
+/* {q} is replaced with the encoded title. Add or remove sites here. */
+const SITES=[
+ {id:"manta",name:"Manta",url:"https://manta.net/en/search?q={q}"},
+ {id:"manhwaread",name:"ManhwaRead",url:"https://manhwaread.com/?s={q}"},
+ {id:"komix",name:"Komix",url:"https://komix.to/browse?q={q}"},
+ {id:"vortex",name:"Vortex Scans",url:"https://vortexscans.org/series?searchTerm={q}"},
+ {id:"mgeko",name:"MGeko",url:"https://www.mgeko.cc/search/?inputContent={q}"},
+ {id:"kingofshojo",name:"King of Shojo",url:"https://kingofshojo.com/?s={q}"},
+ {id:"mangafire",name:"MangaFire",url:"https://mangafire.to/browse?keyword={q}&sort=relevance:desc"}
+];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pad=n=>String(n).padStart(3,"0");
-const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const toast=$("toast");
-function say(t){toast.textContent=t;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1600)}
+const hues=[265,285,310,230,340,200,15];
+const host=u=>u.replace(/^https?:\/\/(www\.)?/,"").split("/")[0];
 
-/* everything is built from data.js, so new manhwa/images are searchable automatically */
-const SERIES=MANHWA.map(m=>({m,hay:[m.title,...(m.altNames||[]),...(m.genres||[]),m.description||""].join(" ").toLowerCase(),
- head:[m.title,...(m.altNames||[]),...(m.genres||[])].join(" ").toLowerCase()}));
-const ART=[];
-MANHWA.forEach(m=>m.images.forEach((im,i)=>ART.push({m,im,n:i+1,
- name:(im.name||"").toLowerCase(),tags:[...(im.tags||[]),...(m.genres||[])].join(" ").toLowerCase(),
- cap:(im.caption||"").toLowerCase(),title:m.title.toLowerCase()})));
-
-/* suggestions = most used image tags */
-const cnt={},lab={};
-ART.forEach(a=>(a.im.tags||[]).forEach(t=>{const k=t.toLowerCase();cnt[k]=(cnt[k]||0)+1;lab[k]=lab[k]||cap(t)}));
-Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,14).forEach(k=>{
- const c=document.createElement("div");c.className="chip";c.textContent=lab[k];c.onclick=()=>{$("q").value=lab[k];run()};$("suggest").appendChild(c)});
-
-let results=[],shown=0;const BATCH=40;
-function artCard(a){
- const u=assetUrl(a.m,a.im.file),url="image.html?m="+a.m.slug+"&n="+a.n,nm=a.im.name||a.m.title+" #"+a.n;
- const d=document.createElement("div");d.className="card";d.dataset.u=u;d.dataset.m=a.m.slug;d.dataset.n=a.n;
- d.innerHTML=`<div class="img" data-go="${url}"><img src="${u}" loading="lazy" alt="${esc(nm)}"><div class="hover"><button class="sh">Share</button><button class="dl">Download</button></div></div>
- <div class="meta"><a class="pf" href="manhwa.html?m=${a.m.slug}" style="background:url('${assetUrl(a.m,a.m.cover)}') center/cover"></a>
- <div class="who"><b>${esc(nm)}</b><small>${esc(a.m.title)}</small></div>
- <button class="dots">\u2022\u2022\u2022</button><div class="menu"><button class="sh">Share</button><button class="dl">Download</button></div></div>`;
- return d;
-}
-function showMore(){
- const g=$("agrid");results.slice(shown,shown+BATCH).forEach(a=>g.appendChild(artCard(a)));shown=Math.min(shown+BATCH,results.length);
- $("mb").style.display=shown<results.length?"block":"none";
-}
 function run(){
- const raw=$("q").value.trim(),terms=raw.toLowerCase().split(/\s+/).filter(Boolean);
- history.replaceState(null,"",raw?"?q="+encodeURIComponent(raw):location.pathname);
- $("series").innerHTML="";$("art").innerHTML="";
- if(!terms.length){$("art").innerHTML='<div class="none">Type a manhwa name, a character, or a tag like "sword", "elf" or "fire".</div>';return}
- const ss=SERIES.filter(s=>terms.every(t=>s.hay.includes(t)));
- if(ss.length){
-  $("series").innerHTML=`<h2>Manhwa <span class="count">${ss.length}</span></h2><div class="sgrid">${ss.map(s=>`<div class="sc"><a class="cv" href="manhwa.html?m=${s.m.slug}" style="background:url('${assetUrl(s.m,s.m.cover)}') center/cover #1c1c28"></a><div class="sb"><h3>${esc(s.m.title)}</h3><span class="st">${esc(s.m.status||"Ongoing")} \u00b7 ${s.m.images.length} images</span></div></div>`).join("")}</div>`;
- }
- results=ART.map(a=>{let sc=0,ok=true;
-  for(const t of terms){let h=0;if(a.name.includes(t))h+=4;if(a.tags.includes(t))h+=3;if(a.title.includes(t))h+=2;if(a.cap.includes(t))h+=1;if(!h){ok=false;break}sc+=h}
-  return ok?{a,sc}:null}).filter(Boolean).sort((x,y)=>y.sc-x.sc).map(x=>x.a);
- shown=0;
- if(!results.length){if(!ss.length)$("art").innerHTML='<div class="none">Nothing found for "'+esc(raw)+'".<br>Try a shorter word or a different tag.</div>';return}
- $("art").innerHTML=`<h2>Art <span class="count">${results.length}</span></h2><div class="grid" id="agrid"></div><button class="morebtn" id="mb">Show more</button>`;
- $("mb").onclick=showMore;showMore();
-}
-$("q").addEventListener("input",run);
+ const raw=$("q").value.trim(),q=encodeURIComponent(raw);
+ history.replaceState(null,"",raw?"?q="+q:location.pathname);
+ $("list").innerHTML="";$("mine").innerHTML="";$("note").textContent="";
+ if(!raw){$("status").textContent="";$("list").innerHTML='<div class="none">Type a manhwa title above and press Search.</div>';return}
 
-async function shareLink(u,title){try{if(navigator.share)await navigator.share({title,url:u});else{await navigator.clipboard.writeText(u);say("Link copied")}}catch(e){}}
-document.addEventListener("click",e=>{
- const dots=e.target.closest(".dots");
- document.querySelectorAll(".menu.open").forEach(m=>{if(!dots||m!==dots.nextElementSibling)m.classList.remove("open")});
- if(dots){dots.nextElementSibling.classList.toggle("open");return}
- const card=e.target.closest(".card");if(!card)return;
- const m=MANHWA.find(x=>x.slug===card.dataset.m),n=card.dataset.n,menu=e.target.closest(".menu");
- if(e.target.closest(".sh")){shareLink(new URL("image.html?m="+m.slug+"&n="+n,location.href).href,m.title);menu&&menu.classList.remove("open");return}
- if(e.target.closest(".dl")){downloadImage(card.dataset.u,m.slug+"-"+pad(n)+".webp",say);menu&&menu.classList.remove("open");return}
- if(e.target.closest(".pf"))return;
- const im=e.target.closest(".img");if(im)location.href=im.dataset.go;
-});
-const pre=new URLSearchParams(location.search).get("q");if(pre)$("q").value=pre;
-run();
+ /* 1. is it in the ManhwaPics library? */
+ const terms=raw.toLowerCase().split(/\s+/);
+ const mine=(typeof MANHWA!=="undefined"?MANHWA:[]).filter(m=>{
+  const h=[m.title,...(m.altNames||[])].join(" ").toLowerCase();return terms.every(t=>h.includes(t))});
+ $("mine").innerHTML=mine.map(m=>`<div class="mine"><div class="cv" style="background-image:url('${assetUrl(m,m.cover)}')"></div><div class="t"><b>${esc(m.title)}</b><small>On ManhwaPics \u00b7 ${m.images.length} images</small></div><a class="go" href="manhwa.html?m=${m.slug}">View art</a></div>`).join("");
+
+ /* 2. one card per reading site */
+ $("status").innerHTML=`Searching <b>${SITES.length}</b> sites for "<b>${esc(raw)}</b>"`;
+ SITES.forEach((s,i)=>{
+  const link=s.url.replace("{q}",q);
+  const d=document.createElement("div");d.className="site";
+  d.innerHTML=`<div class="top-row"><div class="ico" style="background:linear-gradient(135deg,hsl(${hues[i%7]} 70% 50%),hsl(${hues[i%7]+40} 60% 30%))">${s.name[0]}</div>
+  <div class="nm"><b>${s.name}</b><small>${host(s.url)}</small></div>
+  <span class="badge ${CHECK_ENDPOINT?"chk":""}" id="b-${s.id}">${CHECK_ENDPOINT?"Checking\u2026":"Not checked"}</span></div>
+  <a class="visit" id="a-${s.id}" href="${link}" target="_blank" rel="noopener noreferrer">Search "${esc(raw)}" on ${s.name} \u2197</a>`;
+  $("list").appendChild(d);
+  if(CHECK_ENDPOINT)check(s,raw,link);
+ });
+ $("note").textContent=CHECK_ENDPOINT?"Results are checked automatically and may not always be accurate."
+  :"These buttons open each site's own search results in a new tab. Availability depends on the site.";
+}
+async function check(s,raw,link){
+ const b=$("b-"+s.id);
+ try{
+  const r=await fetch(CHECK_ENDPOINT+"?site="+s.id+"&q="+encodeURIComponent(raw));
+  const j=await r.json();
+  if(j.found){b.className="badge ok";b.textContent="Found"}
+  else{b.className="badge no";b.textContent="Not found"}
+ }catch(e){b.className="badge";b.textContent="Couldn't check"}
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();run()});
+const pre=new URLSearchParams(location.search).get("q");if(pre){$("q").value=pre;run()}else run();
 </script>
 </body>
 </html>
