@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manhwa | ManhwaPics</title>
+<meta name="description" content="Manhwa art gallery on ManhwaPics: view and download HD wallpapers, panels and fan art.">
+<meta name="keywords" content="manhwa, manhwa art, manhwa wallpapers, manhwa fan art, manhwa panels, manhwa HD wallpapers, manhwa images, manhwa pfp, manhwa profile pictures, manhwa characters, korean manhwa, korean webtoon art, webtoon wallpapers, download manhwa wallpaper, free manhwa wallpapers, manhwa gallery, manhwa pics, where to read manhwa, read manhwa online, ManhwaPics">
+<meta name="author" content="ManhwaPics">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#0d0d12">
+<meta property="og:site_name" content="ManhwaPics">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Manhwa Wallpapers, Art & Images | ManhwaPics">
+<meta property="og:description" content="Manhwa art gallery on ManhwaPics: view and download HD wallpapers, panels and fan art.">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/images/logo.png">
+<meta property="og:image:alt" content="ManhwaPics logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Manhwa Wallpapers, Art & Images | ManhwaPics">
+<meta name="twitter:description" content="Manhwa art gallery on ManhwaPics: view and download HD wallpapers, panels and fan art.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/logo.png">
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo.png">
 <style>
@@ -180,6 +196,7 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 </nav>
 <div class="toast" id="toast"></div>
 
+<script src="js/seo.js"></script>
 <script src="js/data.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -218,7 +235,9 @@ if(M){
  else if(!names(M.author)||!names(M.artist))$("credits").style.gridTemplateColumns="1fr";
  if(M.readUrl)$("read").href=M.readUrl;else $("read").style.display="none";
  renderLib();
+ seoManhwa(M);
 }else{
+ noindexPage();
  $("title").textContent=t;$("read").style.display="none";$("credits").style.display="none";
  for(let i=0;i<18;i++){
   const h=hues[i%8],ht=[200,300,240,340,260,320][i%6],d=document.createElement("div");d.className="card";

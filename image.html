@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Image | ManhwaPics</title>
+<meta name="description" content="View and download this manhwa image in HD on ManhwaPics.">
+<meta name="keywords" content="manhwa, manhwa art, manhwa wallpapers, manhwa fan art, manhwa panels, manhwa HD wallpapers, manhwa images, manhwa pfp, manhwa profile pictures, manhwa characters, korean manhwa, korean webtoon art, webtoon wallpapers, download manhwa wallpaper, free manhwa wallpapers, manhwa gallery, manhwa pics, where to read manhwa, read manhwa online, ManhwaPics">
+<meta name="author" content="ManhwaPics">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#0d0d12">
+<meta property="og:site_name" content="ManhwaPics">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Manhwa Image | ManhwaPics">
+<meta property="og:description" content="View and download this manhwa image in HD on ManhwaPics.">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/images/logo.png">
+<meta property="og:image:alt" content="ManhwaPics logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Manhwa Image | ManhwaPics">
+<meta name="twitter:description" content="View and download this manhwa image in HD on ManhwaPics.">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/images/logo.png">
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo.png">
 <style>
@@ -114,6 +130,7 @@ h2{text-align:center;margin:28px 0 14px;font-size:18px}
 <div class="lb" id="lb"><button class="lbx" id="lbx" aria-label="Close">✕</button><div class="lbimg" id="lbimg"></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="js/seo.js"></script>
 <script src="js/data.js"></script>
 <script>
 const names=["Sung Jin","Mira Ash","Kael","Noctis","Yuna Park","Rook","Hana","Vex","Dae-Ho","Lumi","Seren","Ghost"];
@@ -153,6 +170,7 @@ grid.addEventListener("click",e=>{
  const im=e.target.closest(".img");if(im)location.href="image.html?i="+im.dataset.i;
 });
 
+if(!new URLSearchParams(location.search).get("m"))noindexPage();
 /* ---- real image mode: image.html?m=<slug>&n=<number> ---- */
 const RM=MANHWA.find(x=>x.slug===new URLSearchParams(location.search).get("m")),RN=parseInt(new URLSearchParams(location.search).get("n"));
 const RI=RM&&RM.images[RN-1];
@@ -167,6 +185,7 @@ if(RI){
  $("pf").style.background=`url('${assetUrl(RM,RM.cover)}') center/cover`;
  $("pname").textContent=RM.title;$("pser").textContent="Image #"+RN+" of "+RM.images.length;
  $("prof").href="manhwa.html?m="+RM.slug;
+ seoImage(RM,RI,RN);
  document.querySelector(".tags").innerHTML=[...RM.genres,...(RI.tags||[])].map(x=>`<span>#${esc(x)}</span>`).join("");
  $("dl").onclick=()=>downloadImage(u,RM.slug+"-"+pad(RN)+".webp",say);
  grid.innerHTML="";
