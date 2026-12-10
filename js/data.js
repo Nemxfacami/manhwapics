@@ -4,7 +4,7 @@
        <slug>/<file>        e.g.  star-embracing-swordmaster/images/image-001.png
    All "file" values below are paths INSIDE that folder.
    Image numbers (#1, #2, ...) come from the order of the images list. */
-const R2 = "https://pub-234e5f5ca649417aa04fd1177d6df785.r2.dev";
+const R2 = "https://images.manhwapics.site";
 const assetUrl = (m, file) => `${R2}/${m.slug}/${file}`;
 
 const MANHWA = [
