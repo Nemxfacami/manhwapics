@@ -2174,7 +2174,7 @@ const MANHWA = [
     genres: ["Action", "Adventure", "Dark Fantasy", "Drama", "Tragedy"],
     description: "In a brutal medieval world where innocence means life and guilt means death, Aron, captain of the castle guard, enforces order within the fortress. But when demons begin to corrupt men’s hearts, violent events erupt, including repeated attempts to assassinate the lady of the castle. As Aron hunts the culprits, he encounters a demon that marks him, granting incredible strength but tainting his body with dark magic. Now, with his mind clouded and powers growing, Aron must unravel the mystery before the castle and his soul fall to ruin.",
     readUrl: "",
-    cover: "the-roguish-guard-in-a-medieval-fantasy-cover.webp",
+    cover: "the-roguish-guard-in-a-medieval-fantast-cover.webp",
     images: [
       { file: "images/image-001.png", name: "Fake Smile", caption: "A scruffy dark-haired man with a scar across his nose squeezes his eyes shut in a wide toothy grin, wearing a navy coat with gold trim over a grey shirt, under the gothic title \"Fake smile\" on a white background.", tags: ["fake smile", "title text", "dark hair", "stubble", "scar", "closed eyes", "grin", "navy coat", "gold trim", "white background", "portrait", "tall panel"] },
       { file: "images/image-002.png", name: "Looming in the Doorway", caption: "A broad, scarred man with stubble and amber eyes stands in a wooden doorway in a grey lace-up shirt, looking down at the viewer with a stern, unimpressed face while an orange Korean sfx sits at the bottom.", tags: ["scarred man", "stubble", "amber eyes", "grey shirt", "lace-up collar", "doorway", "low angle", "stern", "sfx", "muscular", "tall panel"] },
