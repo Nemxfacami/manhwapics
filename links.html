@@ -66,6 +66,13 @@ nav.top a.active{color:#fff;background:var(--accent)}
 .has span.t{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;color:var(--text)}
 .has span.hit{background:#3b2a73;border-color:var(--accent);color:#fff}
 .visit{justify-self:stretch;text-align:center;background:var(--accent);color:#fff;border-radius:12px;padding:12px;font-weight:700;font-size:14px}
+.sform{display:flex;gap:10px}
+.sform .bsearch{flex:1;min-width:0}
+.sbtn{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:0 22px;font-weight:700;font-size:15px;cursor:pointer}
+.sbtn:hover{background:#7c4be6}
+.xhead{font-size:18px;margin:4px 2px 4px}
+.xsub{color:var(--mute);font-size:13px;margin:0 2px 12px;line-height:1.5}
+#ext{margin-bottom:22px}
 .none{text-align:center;color:var(--mute);padding:40px 16px;background:var(--panel);border:1px dashed var(--line);border-radius:16px;line-height:1.6}
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(22,22,31,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
 nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);padding:4px 10px}
@@ -85,10 +92,11 @@ nav.bottom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width
 <div class="wrap">
  <div class="hero">
   <h1>Where can I read it?</h1>
-  <p>Type the name of a manhwa and we'll show the websites that have it. You can also search by site name.</p>
-  <label class="bsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b8ba0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search a manhwa or a website..." autocomplete="off"></label>
+  <p>Type the name of a manhwa and press Search. We'll search the reading sites for you, and also show the sites in our own list.</p>
+  <form class="sform" id="f"><label class="bsearch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b8ba0" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" placeholder="Search a manhwa or a website..." autocomplete="off"></label><button class="sbtn" type="submit">Search</button></form>
   <div class="chips" id="chips"></div>
  </div>
+ <div id="ext"></div>
  <div class="status" id="status"></div>
  <div class="list" id="list"></div>
 </div>
@@ -138,9 +146,30 @@ function render(){
  $("status").innerHTML=!q?`<b>${n}</b> websites listed`:n?`Found <b>${n}</b> website${n>1?"s":""} for "<b>${$("q").value.trim().replace(/</g,"&lt;")}</b>"`:"";
  if(!n)$("list").innerHTML=`<div class="none">No websites found yet for that search.<br>Try a shorter name, or check the spelling.</div>`;
 }
-$("q").oninput=render;
+/* ===== EXTERNAL SEARCH =====
+   Opens each site's own search for the typed title. {q} = encoded title.
+   Browsers can't read other sites' results (CORS), so we link to their search pages. */
+const EXT=[
+ {name:"Manta",url:"https://manta.net/en/search?q={q}"},
+ {name:"ManhwaRead",url:"https://manhwaread.com/?s={q}"},
+ {name:"Komix",url:"https://komix.to/browse?q={q}"},
+ {name:"Vortex Scans",url:"https://vortexscans.org/series?searchTerm={q}"},
+ {name:"MGeko",url:"https://www.mgeko.cc/search/?inputContent={q}"},
+ {name:"King of Shojo",url:"https://kingofshojo.com/?s={q}"},
+ {name:"MangaFire",url:"https://mangafire.to/browse?keyword={q}&sort=relevance:desc"}
+];
+function runExt(){
+ const raw=$("q").value.trim(),q=encodeURIComponent(raw);
+ history.replaceState(null,"",raw?"?q="+q:location.pathname);
+ if(!raw){$("ext").innerHTML="";return}
+ const safe=raw.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ $("ext").innerHTML=`<h2 class="xhead">Search "${safe}" on reading sites</h2><p class="xsub">Each button opens that site's own search results in a new tab.</p><div class="list">`+
+  EXT.map((s,i)=>`<div class="site"><div class="top-row"><div class="ico" style="background:linear-gradient(135deg,hsl(${hues[i%6]} 70% 50%),hsl(${hues[i%6]+40} 60% 30%))">${s.name[0]}</div><div class="nm"><b>${s.name}</b><small>${s.url.replace(/^https?:\/\/(www\.)?/,"").split("/")[0]}</small></div></div><a class="visit" href="${s.url.replace("{q}",q)}" target="_blank" rel="noopener noreferrer">Search on ${s.name} ↗</a></div>`).join("")+`</div>`;
+}
+$("f").addEventListener("submit",e=>{e.preventDefault();render();runExt()});
+$("q").oninput=()=>{$("ext").innerHTML="";render()};
 const pre=new URLSearchParams(location.search).get("q");if(pre)$("q").value=pre;
-render();
+render();if(pre)runExt();
 </script>
 </body>
 </html>
