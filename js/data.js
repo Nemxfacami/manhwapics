@@ -2494,7 +2494,7 @@ const MANHWA = [
       { file: "images/image-131.png", name: "Crimson Fury", caption: "A white-bearded old man with glowing red eyes thrusts out a hand blazing with fire.", tags: ["fire", "magic", "red eyes", "white beard", "old man", "rage", "action", "dramatic", "wallpaper", "tall panel"] }
     ]},
   {
-    slug: "regressing-as-the-reincarnated-bastard-of-the-swor",
+    slug: "regressing-as-the-reincarnated-bastard-of-the-sword-clan",
     title: "Regressing as the Reincarnated Bastard of the Sword Clan",
     altNames: ["회귀검가의 서자가 사는 법", "The Bastard of Swordborne", "Regressed Life of the Sword Clans Ignoble Reincarnator", "How to Survive as the Bastard of the Regression Sword Clan", "Regressing as the Bastard of the Sword Clan", "The Bastard of the Sword Clan Lives Again", "ラグナール～回帰の剣士～", "重生之剑术世家庶子的逆袭"],
     status: "Ongoing",
